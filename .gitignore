@@ -25,3 +25,13 @@ proguard/
 
 # Log Files
 *.log
+
+# ytauto: credentials and generated output (never commit these)
+client_secret*.json
+token.json
+.env
+runs/
+voices/
+__pycache__/
+.venv/
+.pytest_cache/

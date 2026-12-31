@@ -1,0 +1,24 @@
+{
+  "title": "Why Game Demos Still Sell Games",
+  "description": "A quick look at why letting people play first remains one of the strongest ideas in game marketing.",
+  "tags": ["game marketing", "game demos", "indie games", "gaming"],
+  "thumbnail_text": "Play it first",
+  "scenes": [
+    {
+      "heading": "The oldest trick in gaming",
+      "narration": "What if the best advert for a game is simply the game itself? Long before trailers went viral, players discovered new worlds through a free first level, and that idea never really went away.",
+      "visual_queries": ["person playing video game", "game controller"]
+    },
+    {
+      "heading": "Why trying beats watching",
+      "narration": "A trailer shows you what a game looks like. A demo shows you how it feels. The jump, the timing, the moment when everything clicks: none of that comes across in a video, but a few minutes of play can prove it.",
+      "visual_queries": ["gaming setup neon", "friends playing console"]
+    },
+    {
+      "heading": "Your turn",
+      "narration": "So, here is a question for you. Which demo convinced you to buy the full game? Tell us in the comments, and subscribe for more stories about how games find their players.",
+      "visual_queries": ["excited gamer", "computer keyboard lights"]
+    }
+  ],
+  "sources": []
+}
