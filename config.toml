@@ -1,0 +1,34 @@
+# All settings for the pipeline. Secrets go in environment variables, not here.
+
+[channel]
+niche = "gaming: game marketing, the games industry, and the stories behind hit games"
+audience = "curious gamers aged 16-35"
+tone = "energetic, clear, a little witty, never clickbait that the video does not deliver"
+language = "English"
+
+[script]
+model = "claude-opus-5-6"
+effort = "medium"        # low | medium | high | xhigh | max
+research = true          # web-search the facts before writing (costs a little extra)
+minutes = 5              # target length of a "long" video
+short_seconds = 45       # target length of a "short"
+
+[voice]
+provider = "edge"        # edge (online, natural) | piper (local, natural) | flite (robotic, testing only)
+name = "en-US-AndrewMultilingualNeural"   # for piper e.g. "en_US-lessac-medium"
+rate = "+5%"             # edge only
+
+[video]
+format = "long"          # long = 1920x1080, short = 1080x1920
+fps = 30
+captions = true          # burn captions into the picture
+font_file = ""           # blank = auto-detect; set a .ttf that covers your language if needed
+music = ""               # path to a track you have the rights to; blank = no music
+music_volume = 0.15
+
+[upload]
+privacy = "private"      # private | unlisted | public
+category_id = "20"       # 20 = Gaming, 27 = Education, 28 = Science & Technology
+made_for_kids = false
+contains_synthetic_media = true   # YouTube's "altered or synthetic content" disclosure
+caption_language = "en"  # language code of the uploaded .srt
