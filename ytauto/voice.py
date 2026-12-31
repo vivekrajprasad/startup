@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+import logging
 import sys
+import time
 from pathlib import Path
 from urllib.request import getproxies
 
 from .common import Config, PipelineError, duration, ffmpeg, run_tool
 
+log = logging.getLogger(__name__)
 Word = tuple[str, float, float]  # text, start seconds, end seconds
 
 
@@ -22,7 +25,15 @@ def synthesize(cfg: Config, text: str, out: Path) -> tuple[Path, list[Word]]:
     raw = out.with_name(f"{out.stem}.raw.{'mp3' if cfg.voice.provider == 'edge' else 'wav'}")
     marks: list[Word] = []
     if cfg.voice.provider == "edge":
-        marks = _edge(cfg, text, raw)
+        for wait in (5, 20, None):  # the service drops a connection now and then
+            try:
+                marks = _edge(cfg, text, raw)
+                break
+            except PipelineError:
+                if wait is None:
+                    raise
+                log.warning("  voice service hiccup; retrying in %ds", wait)
+                time.sleep(wait)
     elif cfg.voice.provider == "piper":
         _piper(cfg, text, raw)
     else:

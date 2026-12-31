@@ -113,6 +113,25 @@ def test_align_survives_unlocatable_mark():
     assert [w[0] for w in voice.align("I won 5 games.", marks)] == ["I", "won", "five", "games."]
 
 
+def test_edge_voice_retries_then_gives_up(cfg, tmp_path, monkeypatch):
+    cfg.voice.provider = "edge"
+    monkeypatch.setattr(voice.time, "sleep", lambda s: None)
+    calls = []
+
+    def flaky(cfg, text, out):
+        calls.append(1)
+        if len(calls) < 3:
+            raise PipelineError("dropped")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "sine=d=1", out], check=True)
+        return [("Hi", 0.0, 0.5)]
+
+    monkeypatch.setattr(voice, "_edge", flaky)
+    assert voice.synthesize(cfg, "Hi.", tmp_path / "a.wav")[1] == [("Hi.", 0.0, 0.5)]
+    monkeypatch.setattr(voice, "_edge", lambda *a: (_ for _ in ()).throw(PipelineError("dropped")))
+    with pytest.raises(PipelineError):
+        voice.synthesize(cfg, "Hi.", tmp_path / "b.wav")
+
+
 def test_metadata_respects_youtube_limits(cfg):
     script = Script(**SCRIPT | {"title": "<b> " + "word " * 40, "description": "é" * 4000,
                                 "tags": ["long tag here"] + [f"tag number {i}" for i in range(80)]})
