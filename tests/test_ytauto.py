@@ -152,6 +152,10 @@ def test_pick_file():
     assert visuals.pick_file(files[1:2], 1920, 1080) == "640"
 
 
+def test_simultaneous_runs_get_their_own_folder(cfg):
+    assert pipeline.new_folder("same") != pipeline.new_folder("same")
+
+
 # ---------------------------------------------------------- render with footage
 def test_footage_music_and_resume(cfg, tmp_path, monkeypatch):
     clip, music = tmp_path / "src.mp4", tmp_path / "music.wav"

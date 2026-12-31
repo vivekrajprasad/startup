@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import logging
 import re
@@ -37,6 +38,17 @@ def preflight(cfg: Config, will_upload: bool) -> None:
         youtube.credentials()
 
 
+def new_folder(name: str) -> Path:
+    """Two runs started in the same second must not share a folder."""
+    for n in itertools.count(1):
+        folder = RUNS / (name if n == 1 else f"{name}-{n}")
+        try:
+            folder.mkdir(parents=True)
+            return folder
+        except FileExistsError:
+            continue
+
+
 def past_titles() -> list[str]:
     return [t for p in sorted(RUNS.glob("*/script.json")) if (t := read_json(p).get("title"))]
 
@@ -63,8 +75,7 @@ def produce(cfg: Config, topic: str | None, script_file: Path | None, folder: Pa
             log.info("[1/5] Writing script with %s", cfg.script.model)
             script = script_writer.write_script(cfg, topic, past_titles())
         slug = re.sub(r"[^a-z0-9]+", "-", script.title.lower()).strip("-")[:50] or "video"
-        folder = RUNS / f"{datetime.now():%Y%m%d-%H%M%S}-{slug}"
-        folder.mkdir(parents=True)
+        folder = new_folder(f"{datetime.now():%Y%m%d-%H%M%S}-{slug}")
         write_json(folder / "script.json", script.model_dump())
         state = {"format": cfg.video.format}
         write_json(folder / "state.json", state)

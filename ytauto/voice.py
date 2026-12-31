@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from urllib.request import getproxies
 
 from .common import Config, PipelineError, duration, ffmpeg, run_tool
 
@@ -45,7 +46,8 @@ def _edge(cfg: Config, text: str, out: Path) -> list[Word]:
     marks: list[Word] = []
     try:
         speech = edge_tts.Communicate(
-            text, cfg.voice.name, rate=cfg.voice.rate, boundary="WordBoundary"
+            text, cfg.voice.name, rate=cfg.voice.rate, boundary="WordBoundary",
+            proxy=getproxies().get("https"),  # edge-tts does not look at HTTPS_PROXY itself
         )
         with out.open("wb") as f:
             for chunk in speech.stream_sync():
